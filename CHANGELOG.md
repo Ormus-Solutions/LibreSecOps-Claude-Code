@@ -1,5 +1,21 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- An Install section in 32 plugin READMEs, before Overview: the line `/plugin install <plugin> --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`, its terminal form, and the plugin's commands under the plugin's name, such as `/container-security:container-audit`. `libre-secops-hooks` already had one.
+- `scripts/check.sh`, the one check command. It validates the marketplace and every plugin with Claude Code and with Grok Build, checks that the Grok manifest matches the Claude manifest, then installs every plugin into a clean Claude Code config and a clean Grok Build home. It needs `claude`, `grok`, `jq`, `git` and `python3`, and never touches your own config.
+- `.grok/skills/verify-libre-secops/`, a skill that installs the pack the way a user does, into a clean Claude Code config and a clean Grok Build home, and keeps the transcripts. Its helper is `bin/control-libre-secops`.
+
+### Changed
+
+- The threat-modeling README lists everything the plugin ships, in the same tables the other plugin READMEs use: both agents, the command as `/threat-modeling:threat-model`, and all three skills. It named one agent and one unnamed skill before.
+
+### Removed
+
+- The hosted CI workflows. `.github/workflows/validate.yml` gave way to `check.yml`, which ran `scripts/check.sh`, and `check.yml` was removed after it. The checks run on your machine with `bash scripts/check.sh`.
+
 ## [1.1.0] - 2026-09-30
 
 ### Added
