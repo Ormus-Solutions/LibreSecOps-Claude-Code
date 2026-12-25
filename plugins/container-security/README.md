@@ -4,6 +4,14 @@
 
 ---
 
+## Install
+
+```
+/plugin install container-security --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install container-security --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/container-security:container-audit`, `/container-security:image-scan`.
+
 ## Overview
 
 Containers provide process isolation, not security isolation. This is the fundamental misconception that leads to most container security breaches. A container shares the host kernel, and without deliberate hardening, a container escape gives an attacker full host access -- and from there, access to every other container on the host.

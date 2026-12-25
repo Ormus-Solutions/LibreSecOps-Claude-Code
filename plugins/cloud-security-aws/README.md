@@ -4,6 +4,14 @@
 
 ---
 
+## Install
+
+```
+/plugin install cloud-security-aws --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install cloud-security-aws --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its command runs under the plugin's name: `/cloud-security-aws:aws-sec-audit`.
+
 ## Overview
 
 AWS is the most widely adopted cloud platform, and its breadth creates an enormous attack surface. Misconfigured S3 buckets, overly permissive IAM policies, and exposed security groups account for the majority of cloud breaches -- not sophisticated exploits. This plugin provides Claude Code agents, commands, and knowledge bases focused on identifying and remediating these common AWS security gaps before attackers find them.

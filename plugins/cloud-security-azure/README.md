@@ -4,6 +4,14 @@
 
 ---
 
+## Install
+
+```
+/plugin install cloud-security-azure --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install cloud-security-azure --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its command runs under the plugin's name: `/cloud-security-azure:azure-sec-audit`.
+
 ## Overview
 
 Microsoft Azure's security model is deeply intertwined with its identity platform, Entra ID (formerly Azure Active Directory). Unlike AWS and GCP where identity is one service among many, in Azure, Entra ID is the foundation everything builds on -- every resource access, every service principal, every managed identity flows through it. This makes Azure identity security disproportionately important, and it means that Azure security expertise requires understanding both the cloud resource layer and the enterprise identity layer.

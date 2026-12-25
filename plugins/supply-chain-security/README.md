@@ -2,6 +2,14 @@
 
 > Analyze, audit, and harden software supply chains -- from dependency trees to build pipelines to artifact integrity.
 
+## Install
+
+```
+/plugin install supply-chain-security --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install supply-chain-security --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its command runs under the plugin's name: `/supply-chain-security:supply-chain-audit`.
+
 ## Overview
 
 The Supply Chain Security plugin equips Claude Code with the knowledge and methodology to identify risks across the entire software supply chain. Software supply chain attacks have become one of the most impactful threat vectors in modern computing, from the SolarWinds Orion compromise (2020) to the xz-utils backdoor (2024). This plugin addresses the full lifecycle: dependency selection, vulnerability tracking, integrity verification, SBOM generation, and risk-based prioritization.

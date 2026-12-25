@@ -2,6 +2,14 @@
 
 > SIEM architecture design, log source onboarding, detection rule development, and query expertise across Splunk SPL, Elastic KQL, and Azure/Microsoft Sentinel KQL.
 
+## Install
+
+```
+/plugin install siem-log-management --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install siem-log-management --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/siem-log-management:log-query`, `/siem-log-management:siem-setup`.
+
 ## Overview
 
 The SIEM & Log Management plugin provides expertise in designing, implementing, and operating security information and event management systems. It covers the complete lifecycle from log architecture design and source onboarding through detection engineering, alert tuning, and incident investigation using SIEM data.

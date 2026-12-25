@@ -2,6 +2,14 @@
 
 > Structured penetration testing methodology, scoping, planning, and vulnerability analysis for authorized security assessments.
 
+## Install
+
+```
+/plugin install penetration-testing --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install penetration-testing --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/penetration-testing:attack-surface`, `/penetration-testing:pentest-plan`.
+
 ## Overview
 
 The Penetration Testing plugin provides Claude Code with the methodology, planning frameworks, and vulnerability analysis expertise needed to support authorized penetration testing engagements. It covers the full lifecycle from scoping and rules of engagement through reconnaissance, vulnerability identification, exploitation analysis, and reporting.

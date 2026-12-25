@@ -2,6 +2,14 @@
 
 > Structured incident response coordination, forensic analysis guidance, playbook execution, and post-incident review for security incidents.
 
+## Install
+
+```
+/plugin install incident-response --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install incident-response --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/incident-response:incident-postmortem`, `/incident-response:incident-response`.
+
 ## Overview
 
 The Incident Response plugin provides Claude Code with the methodology, playbooks, and analytical frameworks needed to support security incident handling from detection through resolution and post-incident review. It covers the NIST SP 800-61 incident response lifecycle: Preparation, Detection & Analysis, Containment/Eradication/Recovery, and Post-Incident Activity.

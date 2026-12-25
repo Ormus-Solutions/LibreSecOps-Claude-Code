@@ -2,6 +2,14 @@
 
 > Comprehensive web application security auditing using OWASP methodologies, covering the full spectrum from injection flaws to broken access control.
 
+## Install
+
+```
+/plugin install web-application-security --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install web-application-security --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its command runs under the plugin's name: `/web-application-security:owasp-scan`.
+
 ## Overview
 
 The Web Application Security plugin equips Claude Code with deep expertise in identifying, analyzing, and remediating vulnerabilities in web applications. It centers on the OWASP Top 10 (2021 edition) as the primary framework, but extends beyond it to cover real-world attack patterns, defense-in-depth strategies, and secure coding practices across all major web frameworks.

@@ -2,6 +2,14 @@
 
 > Detect, protect, rotate, and manage secrets across the software development lifecycle -- from code to production infrastructure.
 
+## Install
+
+```
+/plugin install secrets-management --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install secrets-management --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/secrets-management:secrets-audit`, `/secrets-management:secrets-rotate`.
+
 ## Overview
 
 The Secrets Management plugin addresses one of the most persistent and damaging security problems in software development: the exposure of credentials, API keys, tokens, and other sensitive material. According to GitGuardian's annual reports, millions of secrets are leaked in public repositories every year, and the problem is worse in private repositories where teams assume exposure is limited.

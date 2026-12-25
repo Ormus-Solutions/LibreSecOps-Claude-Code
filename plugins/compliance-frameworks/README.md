@@ -2,6 +2,14 @@
 
 > Multi-framework compliance assessment, gap analysis, evidence collection, and audit preparation for SOC 2, GDPR, PCI DSS, HIPAA, ISO 27001, and NIST frameworks.
 
+## Install
+
+```
+/plugin install compliance-frameworks --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install compliance-frameworks --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/compliance-frameworks:compliance-check`, `/compliance-frameworks:compliance-gap`.
+
 ## Overview
 
 The Compliance Frameworks plugin provides Claude Code with expertise in security compliance -- understanding what each framework requires, assessing how well a system meets those requirements, identifying gaps, and preparing evidence for audits. Compliance is not security, but compliance frameworks encode hard-won security wisdom into structured requirements that, when properly implemented, establish a strong baseline security posture.

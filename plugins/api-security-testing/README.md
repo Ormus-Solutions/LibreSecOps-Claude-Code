@@ -2,6 +2,14 @@
 
 > Comprehensive API security assessment for REST, GraphQL, gRPC, and WebSocket interfaces, covering authentication flows, authorization bypass, data exposure, and injection attacks.
 
+## Install
+
+```
+/plugin install api-security-testing --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install api-security-testing --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its command runs under the plugin's name: `/api-security-testing:api-sec-audit`.
+
 ## Overview
 
 The API Security Testing plugin provides Claude Code with specialized expertise in identifying and remediating security vulnerabilities in application programming interfaces. APIs are the backbone of modern applications -- they handle authentication, data exchange, and business logic. A single API vulnerability can expose entire databases, enable account takeover, or allow unauthorized actions at scale.

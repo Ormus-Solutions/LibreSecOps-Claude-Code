@@ -2,6 +2,14 @@
 
 > Plan and structure adversary simulations using MITRE ATT&CK framework alignment -- for authorized, educational, and defensive purposes only.
 
+## Install
+
+```
+/plugin install red-team-operations --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install red-team-operations --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/red-team-operations:attack-map`, `/red-team-operations:red-team-plan`.
+
 ## Overview
 
 The Red Team Operations plugin provides the methodology and framework knowledge for planning adversary simulations that test an organization's detection and response capabilities. Red teaming is not penetration testing -- penetration testing finds vulnerabilities, while red teaming tests whether the blue team can detect and respond to a realistic adversary operating within the environment.

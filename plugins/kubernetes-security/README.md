@@ -4,6 +4,14 @@
 
 ---
 
+## Install
+
+```
+/plugin install kubernetes-security --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install kubernetes-security --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/kubernetes-security:k8s-rbac-audit`, `/kubernetes-security:k8s-sec-audit`.
+
 ## Overview
 
 Kubernetes is a distributed system that orchestrates containers across many nodes. Its security model is fundamentally different from securing individual containers because it introduces cluster-level primitives: the API server as a central control plane, RBAC for authorization, admission controllers as gatekeepers, and network policies for pod-to-pod communication. Every one of these layers must be configured correctly -- Kubernetes defaults are permissive, optimized for ease of getting started rather than security.
