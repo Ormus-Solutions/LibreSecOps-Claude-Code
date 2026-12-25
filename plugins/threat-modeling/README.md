@@ -16,9 +16,26 @@ Threat modeling is the security practice with the highest leverage per hour. A 4
 
 ## Contents
 
-- **Agent**: `threat-modeler` — senior security architect who builds threat models using STRIDE + attack trees + MITRE ATT&CK
-- **Command**: `/threat-model` — produces a structured threat model for a feature/system
-- **Skill**: reference patterns + STRIDE category mappings + common threat catalogs
+### Agents
+
+| Agent | File | Purpose |
+|-------|------|---------|
+| Attack Tree Builder | `agents/attack-tree-builder.md` | Decomposes one concrete attacker objective into an annotated AND/OR attack tree with cost, skill, and detection estimates. Finds the cheapest and the uncontrolled paths, maps nodes to MITRE ATT&CK, and recommends controls. |
+| Threat Modeler | `agents/threat-modeler.md` | Builds a structured threat model for a feature, an architecture change, or a pre-launch or audit review: trust boundaries, data flows, a STRIDE walk, DREAD or CVSS ranking, verifiable mitigations, and detection plans for accepted risks. |
+
+### Commands
+
+| Command | File | Purpose |
+|---------|------|---------|
+| `/threat-modeling:threat-model` | `commands/threat-model.md` | Produces a structured threat model for the described system or feature: scope, data flows, STRIDE threats ranked by DREAD, mitigations, accepted risks, and open questions. |
+
+### Skills
+
+| Skill | Directory | Purpose |
+|-------|-----------|---------|
+| Attack Trees | `skills/attack-trees/SKILL.md` | Attack tree methodology: notation, AND/OR decomposition, reusable tree templates, path analysis, and using trees to make defense decisions. |
+| STRIDE Methodology | `skills/stride-methodology/SKILL.md` | STRIDE-per-element analysis with threat catalogs and mitigation patterns for web applications, APIs, databases, message queues, and cloud services, plus an incremental threat modeling process. |
+| Threat Modeling | `skills/threat-modeling/SKILL.md` | Compact checklist reference: STRIDE and DREAD summaries, a trust boundary checklist, common STRIDE threats per component, frequent MITRE ATT&CK techniques, example attack trees, and a catalog of common threat modeling mistakes. |
 
 ## Key capabilities
 
