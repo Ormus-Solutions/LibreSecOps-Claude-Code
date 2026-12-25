@@ -4,6 +4,14 @@
 
 ---
 
+## Install
+
+```
+/plugin install identity-access-management --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install identity-access-management --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/identity-access-management:auth-flow-review`, `/identity-access-management:iam-audit`.
+
 ## Overview
 
 Identity and Access Management is the discipline of ensuring the right individuals access the right resources at the right times for the right reasons. It is the most important security domain because every other control depends on it -- network security, encryption, logging, and application security all assume that identity is established and trustworthy.

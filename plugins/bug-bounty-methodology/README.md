@@ -2,6 +2,14 @@
 
 > Structured bug bounty hunting methodology, reconnaissance techniques, and professional vulnerability report writing for authorized bug bounty programs.
 
+## Install
+
+```
+/plugin install bug-bounty-methodology --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install bug-bounty-methodology --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/bug-bounty-methodology:recon-plan`, `/bug-bounty-methodology:vuln-report`.
+
 ## Overview
 
 The Bug Bounty Methodology plugin provides a systematic approach to finding and reporting vulnerabilities in authorized bug bounty programs. It covers the full cycle from program selection and scope review through reconnaissance, testing, and professional vulnerability disclosure.

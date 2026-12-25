@@ -2,6 +2,14 @@
 
 > Privacy-by-design implementation, data protection impact assessments, data flow mapping, and technical privacy controls for regulatory compliance and ethical data handling.
 
+## Install
+
+```
+/plugin install privacy-engineering --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install privacy-engineering --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/privacy-engineering:data-flow-map`, `/privacy-engineering:privacy-review`.
+
 ## Overview
 
 The Privacy Engineering plugin brings privacy expertise into the development lifecycle. Privacy is not a legal checkbox -- it is an engineering discipline that requires specific technical patterns, architectural decisions, and design principles applied from the earliest stages of system design.

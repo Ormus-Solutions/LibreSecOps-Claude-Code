@@ -2,6 +2,14 @@
 
 > Design, implement, and harden security-integrated CI/CD pipelines that catch vulnerabilities before they reach production.
 
+## Install
+
+```
+/plugin install devsecops-pipelines --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install devsecops-pipelines --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/devsecops-pipelines:devsecops-setup`, `/devsecops-pipelines:security-gate`.
+
 ## Overview
 
 The DevSecOps Pipelines plugin provides the knowledge and methodology to embed security controls directly into CI/CD pipelines. The core principle is "shift left" -- finding vulnerabilities as early as possible in the development lifecycle, where fixes are cheapest and fastest. But this plugin goes beyond shift-left into "shift everywhere" -- security gates at commit time, build time, test time, deploy time, and runtime.

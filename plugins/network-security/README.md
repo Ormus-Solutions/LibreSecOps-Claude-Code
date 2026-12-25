@@ -4,6 +4,14 @@
 
 ---
 
+## Install
+
+```
+/plugin install network-security --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install network-security --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its command runs under the plugin's name: `/network-security:network-audit`.
+
 ## Overview
 
 Network security is the foundational layer that all other security controls depend on. Even with perfect application security, an improperly segmented network allows lateral movement -- one compromised host becomes a beachhead for accessing everything. Network security has evolved from simple perimeter firewalls to defense-in-depth with micro-segmentation, but the core principles remain: control what can communicate with what, detect anomalies in traffic patterns, and ensure that compromise of any single component does not compromise everything.

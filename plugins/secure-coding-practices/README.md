@@ -2,6 +2,14 @@
 
 > Language-agnostic secure coding guidance covering injection prevention, authentication patterns, input validation, and security-focused code review methodology.
 
+## Install
+
+```
+/plugin install secure-coding-practices --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install secure-coding-practices --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/secure-coding-practices:fix-vuln`, `/secure-coding-practices:secure-review`.
+
 ## Overview
 
 The Secure Coding Practices plugin equips Claude Code with deep expertise in writing and reviewing code that resists common vulnerability classes. Rather than focusing on a single language or framework, this plugin provides security patterns and anti-patterns across the major language ecosystems (Python, JavaScript/TypeScript, Java/Kotlin, Go, Rust, C/C++, Ruby, PHP, C#) while understanding that each language has its own idioms for achieving security.

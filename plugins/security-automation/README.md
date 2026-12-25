@@ -2,6 +2,14 @@
 
 > Design, build, and deploy security orchestration, automation, and response (SOAR) workflows that reduce manual toil and accelerate incident response.
 
+## Install
+
+```
+/plugin install security-automation --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install security-automation --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its command runs under the plugin's name: `/security-automation:security-automate`.
+
 ## Overview
 
 The Security Automation plugin addresses the operational reality that security teams face: too many alerts, too few analysts, and too many repetitive manual tasks. Security Orchestration, Automation, and Response (SOAR) bridges this gap by automating the predictable parts of security operations -- enrichment, triage, containment, and notification -- so that human analysts can focus on the complex decisions that require judgment.

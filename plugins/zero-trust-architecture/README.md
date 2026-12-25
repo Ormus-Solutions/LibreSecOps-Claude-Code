@@ -2,6 +2,14 @@
 
 > Design, assess, and implement Zero Trust Architecture following NIST SP 800-207 principles -- never trust, always verify, assume breach.
 
+## Install
+
+```
+/plugin install zero-trust-architecture --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install zero-trust-architecture --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its command runs under the plugin's name: `/zero-trust-architecture:zero-trust-assess`.
+
 ## Overview
 
 The Zero Trust Architecture (ZTA) plugin provides the framework and methodology for transitioning from traditional perimeter-based security to a zero trust model. The fundamental shift: in zero trust, no network location, user, or device is inherently trusted. Every access request is authenticated, authorized, and encrypted regardless of where it originates -- inside or outside the traditional network perimeter.

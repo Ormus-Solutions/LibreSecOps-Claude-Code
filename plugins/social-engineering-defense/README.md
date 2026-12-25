@@ -2,6 +2,14 @@
 
 > Technical and human defenses against social engineering attacks, including attack pattern recognition, organizational risk assessment, and awareness program design.
 
+## Install
+
+```
+/plugin install social-engineering-defense --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install social-engineering-defense --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/social-engineering-defense:awareness-plan`, `/social-engineering-defense:social-eng-assess`.
+
 ## Overview
 
 The Social Engineering Defense plugin focuses on understanding, detecting, and defending against the manipulation of human behavior for malicious purposes. Social engineering remains the most common initial attack vector in data breaches (per Verizon DBIR consistently reporting social engineering in the top three vectors). Technical controls alone cannot prevent these attacks because they target human psychology, not software vulnerabilities.

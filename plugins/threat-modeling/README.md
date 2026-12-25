@@ -2,6 +2,14 @@
 
 > STRIDE methodology, attack trees, MITRE ATT&CK mapping, abuse-case analysis. The discipline of asking "what could go wrong here?" systematically, not ad-hoc.
 
+## Install
+
+```
+/plugin install threat-modeling --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install threat-modeling --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its command runs under the plugin's name: `/threat-modeling:threat-model`.
+
 ## Overview
 
 Threat modeling is the security practice with the highest leverage per hour. A 4-hour threat modeling session on a new feature surfaces issues that would otherwise leak through to production and be discovered by an attacker or auditor. This plugin encodes structured methodologies (STRIDE, PASTA, attack trees, MITRE ATT&CK) so the agent reasons about threats systematically.

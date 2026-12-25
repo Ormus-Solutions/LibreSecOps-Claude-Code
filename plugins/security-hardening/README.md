@@ -2,6 +2,14 @@
 
 > Systematic security hardening for operating systems, networks, applications, and cloud infrastructure, aligned with CIS Benchmarks and industry best practices.
 
+## Install
+
+```
+/plugin install security-hardening --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install security-hardening --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/security-hardening:benchmark`, `/security-hardening:harden`.
+
 ## Overview
 
 The Security Hardening plugin provides Claude Code with expertise in reducing attack surface through secure configuration of operating systems, network devices, applications, databases, and cloud services. Hardening is the practice of configuring systems to be secure by default -- disabling unnecessary features, removing default credentials, restricting permissions, and enabling security controls.

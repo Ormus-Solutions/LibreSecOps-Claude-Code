@@ -2,6 +2,14 @@
 
 > Plan and conduct digital forensic investigations using sound methodology for evidence collection, preservation, analysis, and reporting.
 
+## Install
+
+```
+/plugin install forensics-analysis --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install forensics-analysis --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/forensics-analysis:evidence-chain`, `/forensics-analysis:forensic-plan`.
+
 ## Overview
 
 The Forensics Analysis plugin provides the methodology, knowledge, and procedural framework for conducting digital forensic investigations during and after security incidents. Digital forensics is the application of scientific investigation techniques to digital evidence -- extracting facts from data in a way that is systematic, reproducible, and defensible.

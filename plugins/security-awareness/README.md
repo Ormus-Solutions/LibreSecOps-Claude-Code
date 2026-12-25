@@ -2,6 +2,14 @@
 
 > Security awareness training design, phishing simulation exercises, and security policy documentation for building a security-conscious organizational culture.
 
+## Install
+
+```
+/plugin install security-awareness --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install security-awareness --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/security-awareness:phishing-sim`, `/security-awareness:security-policy`.
+
 ## Overview
 
 The Security Awareness plugin focuses on the human element of cybersecurity -- the most targeted and often least defended component of any security program. Technical controls fail when humans are manipulated into bypassing them. This plugin provides expertise in designing security awareness programs, creating phishing simulation exercises for authorized training, and developing security policies that people actually read and follow.

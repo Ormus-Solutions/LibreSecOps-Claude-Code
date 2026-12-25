@@ -4,6 +4,14 @@
 
 ---
 
+## Install
+
+```
+/plugin install cloud-security-gcp --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install cloud-security-gcp --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its command runs under the plugin's name: `/cloud-security-gcp:gcp-sec-audit`.
+
 ## Overview
 
 Google Cloud Platform takes a distinct approach to cloud security compared to AWS and Azure. Its resource hierarchy (Organization > Folder > Project > Resource) is deeply integrated with IAM, and Organization Policies provide declarative guardrails that operate differently from AWS SCPs. GCP's IAM model uses roles with predefined permission bundles, and its VPC networking is global by default -- both design choices with significant security implications.

@@ -2,6 +2,14 @@
 
 > Build, deploy, and maintain detection rules and threat hunting capabilities that catch adversary behavior across the kill chain.
 
+## Install
+
+```
+/plugin install blue-team-detection --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install blue-team-detection --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/blue-team-detection:detection-rule`, `/blue-team-detection:hunt-hypothesis`.
+
 ## Overview
 
 The Blue Team Detection plugin covers the two core disciplines of defensive security operations: **detection engineering** (building automated rules that trigger on adversary behavior) and **threat hunting** (proactively searching for threats that automated detections miss). Together, these disciplines form the detection and response backbone of any security operations center (SOC).

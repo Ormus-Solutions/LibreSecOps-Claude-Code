@@ -4,6 +4,14 @@
 
 ---
 
+## Install
+
+```
+/plugin install cryptography-essentials --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install cryptography-essentials --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its command runs under the plugin's name: `/cryptography-essentials:crypto-audit`.
+
 ## Overview
 
 Cryptography is the mathematical foundation of digital security. Every secure system depends on it -- TLS for transit encryption, AES for data at rest, bcrypt for password hashing, RSA/ECDSA for digital signatures, HMAC for message authentication. But cryptography is also the security domain where implementation errors are most catastrophic: a single wrong choice (ECB mode, MD5 for passwords, reused nonces) can completely invalidate the security guarantee.

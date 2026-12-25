@@ -2,6 +2,14 @@
 
 > Mobile application security testing and secure development guidance based on OWASP MASVS and MASTG, covering both Android and iOS platforms.
 
+## Install
+
+```
+/plugin install mobile-app-security --marketplace Ormus-Solutions/LibreSecOps-Claude-Code
+```
+
+From a terminal: `claude plugin install mobile-app-security --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`. Once installed, its commands run under the plugin's name: `/mobile-app-security:mobile-hardening`, `/mobile-app-security:mobile-sec-audit`.
+
 ## Overview
 
 The Mobile App Security plugin provides Claude Code with comprehensive expertise in evaluating and improving the security posture of mobile applications. It is grounded in the OWASP Mobile Application Security Verification Standard (MASVS) v2.0 and the Mobile Application Security Testing Guide (MASTG), the industry-standard frameworks for mobile application security.
