@@ -32,36 +32,43 @@ The command operates on the current project directory. It needs:
 
 2. **Dependency Tree Mapping**: Parse lockfiles to build the complete dependency tree including all transitive dependencies. Count direct vs. transitive. Identify maximum depth.
 
-3. **Vulnerability Scan**: Cross-reference every dependency and version against:
+3. **Package Existence Check**: Look up each direct dependency by name on the registry of its ecosystem. AI coding tools can suggest package names that were never published, and an attacker can later register such a name (slopsquatting).
+   - npm: `npm view <name> name` prints the name and exits 0 for a known package; for an unknown one it fails with `E404` and exits 1
+   - PyPI: `curl -s -o /dev/null -w '%{http_code}' https://pypi.org/pypi/<name>/json` prints `200` for a known project and `404` for an unknown one
+   - Flag every name the registry does not know as a possible AI-hallucinated package, and name the manifest line that declares it
+   - npm's `E404` text says the package "could not be found or you do not have permission to access it", so check the project's registry configuration (private scopes, a private index) before calling a name unknown
+   - Limit: this step only finds names the registry does not know. A name that exists can still be a squatted or malicious package; the Integrity Checks step (with `--deep`) covers that case
+
+4. **Vulnerability Scan**: Cross-reference every dependency and version against:
    - National Vulnerability Database (NVD)
    - OSV (Open Source Vulnerabilities)
    - GitHub Advisory Database
    - CISA Known Exploited Vulnerabilities catalog
 
-4. **Severity Prioritization**: For each finding, assess:
+5. **Severity Prioritization**: For each finding, assess:
    - CVSS v3.1 base score
    - EPSS (Exploit Prediction Scoring System) probability
    - CISA KEV status (actively exploited in the wild)
    - Whether the vulnerable code path is reachable from the project
 
-5. **License Analysis**: Check each dependency's declared license against:
+6. **License Analysis**: Check each dependency's declared license against:
    - SPDX license identifier validity
    - Copyleft vs. permissive classification
    - License compatibility with the project's own license
    - Missing or ambiguous license declarations
 
-6. **Integrity Checks** (with `--deep`):
+7. **Integrity Checks** (with `--deep`):
    - Check for known typosquatting patterns
    - Verify provenance attestations where available
    - Flag packages with suspicious install scripts
    - Assess maintainer activity and bus factor
 
-7. **SBOM Generation** (with `--sbom`):
+8. **SBOM Generation** (with `--sbom`):
    - Generate machine-readable SBOM in the specified format
    - Include all required fields per the standard
    - Embed vulnerability information as VEX (Vulnerability Exploitability eXchange) where applicable
 
-8. **Report Generation**: Compile all findings into a prioritized, actionable report.
+9. **Report Generation**: Compile all findings into a prioritized, actionable report.
 
 ## Output
 
@@ -82,6 +89,13 @@ Project: [name from manifest]
 | Low vulnerabilities | X |
 | License issues | X |
 | Integrity concerns | X |
+| Names unknown to the registry | X |
+
+## Unknown Package Names
+| Package | Ecosystem | Declared in | Lookup result |
+|---------|-----------|-------------|---------------|
+| [name] | npm | package.json | E404 -- possible AI-hallucinated package |
+| [name] | PyPI | requirements.txt | 404 -- possible AI-hallucinated package |
 
 ## Critical & High Findings
 
