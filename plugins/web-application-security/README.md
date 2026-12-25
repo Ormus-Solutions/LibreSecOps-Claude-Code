@@ -12,7 +12,7 @@ From a terminal: `claude plugin install web-application-security --marketplace O
 
 ## Overview
 
-The Web Application Security plugin equips Claude Code with deep expertise in identifying, analyzing, and remediating vulnerabilities in web applications. It centers on the OWASP Top 10 (2021 edition) as the primary framework, but extends beyond it to cover real-world attack patterns, defense-in-depth strategies, and secure coding practices across all major web frameworks.
+The Web Application Security plugin equips Claude Code with deep expertise in identifying, analyzing, and remediating vulnerabilities in web applications. It centers on the OWASP Top 10 (2025 edition) as the primary framework, but extends beyond it to cover real-world attack patterns, defense-in-depth strategies, and secure coding practices across all major web frameworks.
 
 This plugin is designed for **authorized defensive security work only** -- code review, architecture analysis, secure development guidance, and pre-deployment security audits. Every finding includes both the vulnerability explanation and the concrete remediation path.
 
