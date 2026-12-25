@@ -54,7 +54,7 @@ claude plugin validate plugins/<name>
 # Load your working copy for one session, without installing it
 claude --plugin-dir plugins/<name>
 
-# Install from a clean config, the way CI does
+# Install from a clean config, the way scripts/check.sh does
 export CLAUDE_CONFIG_DIR=$(mktemp -d)
 claude plugin marketplace add ./
 claude plugin install <name>@libre-secops
@@ -64,7 +64,7 @@ unset CLAUDE_CONFIG_DIR
 
 `claude plugin details` shows the agents and skills Claude Code loaded from the plugin (commands are listed with the skills) and the tokens each one adds to a session. `claude plugin validate --strict` also fails on warnings. The `libre-secops-hooks` plugin needs `jq` on your PATH.
 
-CI runs the same checks on every pull request: it validates the marketplace and every plugin, then installs all of them into a clean config. A first-time contributor's CI run waits for a maintainer to approve it.
+There is no hosted CI. `bash scripts/check.sh` is the one check, and you run it yourself before opening a PR: it validates the marketplace and every plugin with Claude Code and with Grok Build, then installs every plugin into a scratch Claude Code config and a scratch Grok Build home. It needs `claude`, `grok`, `jq`, `git` and `python3` on your PATH, stops at the first failure, and removes the scratch folder on exit.
 
 ## What we welcome
 
@@ -120,7 +120,7 @@ claude plugin validate .
 claude plugin validate plugins/<name>
 ```
 
-CI runs the same checks and a clean install of every plugin.
+Then run `bash scripts/check.sh` from the repo root: it runs the same validation for every plugin, with Claude Code and with Grok Build, and a clean install of every plugin. There is no hosted CI, so this run is the check.
 
 ## License
 

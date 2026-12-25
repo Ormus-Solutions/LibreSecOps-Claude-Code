@@ -38,7 +38,7 @@ Karpathy, December 2025: programming is being refactored. For security specifica
 | **Commands** | 53 slash commands, namespaced by plugin (for example `/threat-modeling:threat-model`) |
 | **Skills** | 57 pattern libraries (STRIDE, MITRE ATT&CK mappings, OWASP categories, NIST controls) |
 | **Hooks** | Optional: a security profile of the project at session start, a confirmation prompt before edits to secret files, and a vulnerability pattern scan after each edit |
-| **Templates** | Threat model templates, IR playbooks, audit-evidence scaffolds |
+| **Templates** | One file, [`templates/CLAUDE.md`](templates/CLAUDE.md): a security section to paste into a project's `CLAUDE.md` and fill in (security profile, secure coding standards, scanning configuration, dependency policy, secret management, compliance, incident response, security testing) |
 
 ---
 
