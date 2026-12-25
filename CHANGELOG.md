@@ -7,10 +7,17 @@
 - An Install section in 32 plugin READMEs, before Overview: the line `/plugin install <plugin> --marketplace Ormus-Solutions/LibreSecOps-Claude-Code`, its terminal form, and the plugin's commands under the plugin's name, such as `/container-security:container-audit`. `libre-secops-hooks` already had one.
 - `scripts/check.sh`, the one check command. It validates the marketplace and every plugin with Claude Code and with Grok Build, checks that the Grok manifest matches the Claude manifest, then installs every plugin into a clean Claude Code config and a clean Grok Build home. It needs `claude`, `grok`, `jq`, `git` and `python3`, and never touches your own config.
 - `.grok/skills/verify-libre-secops/`, a skill that installs the pack the way a user does, into a clean Claude Code config and a clean Grok Build home, and keeps the transcripts. Its helper is `bin/control-libre-secops`.
+- A Package Existence Check step in `/supply-chain-security:supply-chain-audit`. It looks up each direct dependency by name on its registry (`npm view <name> name`, `https://pypi.org/pypi/<name>/json`) and flags a name the registry does not know as a possible AI-hallucinated package. The `package-integrity-analyst` description names the case. A name that exists can still be squatted or malicious, and both files say so.
 
 ### Changed
 
 - The threat-modeling README lists everything the plugin ships, in the same tables the other plugin READMEs use: both agents, the command as `/threat-modeling:threat-model`, and all three skills. It named one agent and one unnamed skill before.
+- web-application-security audits against the OWASP Top 10:2025. The `owasp-scan` command, the `owasp-top-10` skill and the `web-security-auditor` agent cover A01:2025 to A10:2025 by their 2025 names, with A03:2025 Software Supply Chain Failures and A10:2025 Mishandling of Exceptional Conditions; the skill keeps a 2021-to-2025 mapping table. They used the 2021 list before.
+
+### Fixed
+
+- CONTRIBUTING.md and the header comment of `scripts/check.sh` said that hosted CI runs the checks, after the workflows were removed. They now name `bash scripts/check.sh` as the one check.
+- The Templates row of the README named threat model templates, IR playbooks and audit-evidence scaffolds. `templates/` holds one file, `templates/CLAUDE.md`, and the row now says so.
 
 ### Removed
 
