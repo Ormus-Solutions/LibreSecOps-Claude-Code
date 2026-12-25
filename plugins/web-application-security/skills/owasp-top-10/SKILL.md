@@ -1,17 +1,35 @@
 ---
 name: "owasp-top-10"
-description: "Knowledge base for all ten OWASP Top 10 (2021) categories with vulnerable and fixed code examples, detection techniques, universal defense patterns, and framework security checklists. Use when reviewing web code for a specific vulnerability class or explaining an OWASP category and its fix."
+description: "Knowledge base for all ten OWASP Top 10:2025 categories with vulnerable and fixed code examples, a 2021-to-2025 mapping table, detection techniques, universal defense patterns, and framework security checklists. Use when reviewing web code for a specific vulnerability class or explaining an OWASP category and its fix."
 ---
 
-# OWASP Top 10 (2021)
+# OWASP Top 10:2025
 
 > Comprehensive knowledge base covering all ten OWASP categories with vulnerability patterns, detection techniques, code examples, and framework-specific mitigations.
 
 ## Knowledge Base
 
-### A01:2021 - Broken Access Control
+### 2021 to 2025 Mapping
 
-Moved from #5 to #1. 94% of applications tested had some form of broken access control. This category covers failures in enforcing that users cannot act outside their intended permissions.
+The 2025 edition has two new categories and one consolidation. Use this table to translate findings, reports and tool output that still carry 2021 numbers.
+
+| 2021 | 2025 | Change |
+|------|------|--------|
+| A01:2021 Broken Access Control | A01:2025 Broken Access Control | Stays #1. SSRF is rolled into it. |
+| A02:2021 Cryptographic Failures | A04:2025 Cryptographic Failures | Falls from #2 to #4. |
+| A03:2021 Injection | A05:2025 Injection | Falls from #3 to #5. |
+| A04:2021 Insecure Design | A06:2025 Insecure Design | Falls from #4 to #6. |
+| A05:2021 Security Misconfiguration | A02:2025 Security Misconfiguration | Moves up from #5 to #2. |
+| A06:2021 Vulnerable and Outdated Components | A03:2025 Software Supply Chain Failures | Expanded to dependencies, build systems and distribution infrastructure. |
+| A07:2021 Identification and Authentication Failures | A07:2025 Authentication Failures | Stays #7. Renamed. |
+| A08:2021 Software and Data Integrity Failures | A08:2025 Software or Data Integrity Failures | Stays #8. Renamed. |
+| A09:2021 Security Logging and Monitoring Failures | A09:2025 Security Logging and Alerting Failures | Stays #9. Renamed to stress alerting. |
+| A10:2021 Server-Side Request Forgery (SSRF) | A01:2025 Broken Access Control | Rolled into A01. |
+| (none) | A10:2025 Mishandling of Exceptional Conditions | New in 2025. |
+
+### A01:2025 - Broken Access Control
+
+Holds #1 in the 2025 edition, and Server-Side Request Forgery (SSRF) is now part of it. This category covers failures in enforcing that users cannot act outside their intended permissions.
 
 **Vulnerability Patterns**:
 - **IDOR (Insecure Direct Object Reference)**: Accessing resources by manipulating identifiers. `GET /api/users/1234/profile` where changing `1234` to `1235` returns another user's data without ownership check.
@@ -38,63 +56,44 @@ def get_order(order_id):
     return order.to_json()
 ```
 
-### A02:2021 - Cryptographic Failures
+**Server-Side Request Forgery (SSRF)**: Its own category in 2021, rolled into Broken Access Control in 2025. Occurs when a web application fetches a remote resource without validating the user-supplied URL.
 
-Previously "Sensitive Data Exposure." Focuses on failures related to cryptography that lead to exposure of sensitive data.
+**SSRF Patterns**:
+- **Direct SSRF**: `GET /api/fetch?url=http://169.254.169.254/latest/meta-data/` -- accessing cloud metadata endpoints through the application
+- **Blind SSRF**: Application makes the request but doesn't return the response. Detected via out-of-band techniques (DNS lookups, time delays)
+- **SSRF via URL parsers**: Exploiting parser inconsistencies (`http://evil.com#@expected.com`, `http://127.0.0.1:80\@expected.com`, URL with Unicode characters)
+- **DNS rebinding**: URL validation passes against a legitimate domain, but DNS re-resolves to an internal IP between validation and request
+- **Protocol smuggling**: Using non-HTTP protocols via SSRF (`gopher://`, `file://`, `dict://`) to interact with internal services
 
-**Vulnerability Patterns**:
-- **Cleartext transmission**: HTTP for login pages, API tokens in URL parameters, sensitive data in unencrypted WebSocket connections
-- **Weak hashing**: MD5 or SHA-1 for passwords. Using hashing without salt. Using fast hashes instead of bcrypt/scrypt/argon2id.
-- **Hardcoded secrets**: API keys, database passwords, JWT signing keys committed to source code or configuration files
-- **Weak random number generation**: Using `Math.random()`, `random.random()`, or `rand()` for security-sensitive values (tokens, nonces, keys)
-- **Insufficient key length**: RSA < 2048 bits, AES < 128 bits, ECDSA < 256 bits
-- **ECB mode**: Using AES-ECB which preserves plaintext patterns
-- **Missing certificate validation**: `verify=False` in HTTP clients, `NODE_TLS_REJECT_UNAUTHORIZED=0`, `rejectUnauthorized: false`
-
-**Detection in Code**:
-```javascript
-// VULNERABLE: Weak password hashing
-const hash = crypto.createHash('md5').update(password).digest('hex');
-
-// FIXED: Use bcrypt with appropriate cost factor
-const hash = await bcrypt.hash(password, 12);
-```
-
-### A03:2021 - Injection
-
-Injection flaws occur when untrusted data is sent to an interpreter as part of a command or query.
-
-**Vulnerability Patterns**:
-- **SQL Injection**: String concatenation in SQL queries. Format strings with user input. Stored procedures called with unparameterized input.
-- **NoSQL Injection**: MongoDB `$where`, `$gt`, `$ne` operators from parsed JSON input. `{"username": {"$ne": ""}, "password": {"$ne": ""}}` bypasses authentication.
-- **OS Command Injection**: `os.system('ping ' + user_input)`, `exec('nslookup ' + domain)`, backtick interpolation with user data.
-- **SSTI (Server-Side Template Injection)**: User input rendered as template code. Jinja2: `{{7*7}}` produces `49`. Freemarker: `<#assign ex="freemarker.template.utility.Execute"?new()>${ex("id")}`.
-- **LDAP Injection**: `(&(uid=` + username + `)(password=` + password + `))` allows `*)(uid=*))(|(uid=*` to bypass authentication.
-- **XPath Injection**: Similar to SQL injection but against XML data stores.
-
-**Detection in Code**:
+**SSRF Detection in Code**:
 ```python
-# VULNERABLE: SQL injection via string formatting
-cursor.execute(f"SELECT * FROM users WHERE username = '{username}'")
+# VULNERABLE: Unvalidated URL fetch
+@app.route('/preview')
+def preview():
+    url = request.args.get('url')
+    response = requests.get(url)
+    return response.text
 
-# FIXED: Parameterized query
-cursor.execute("SELECT * FROM users WHERE username = %s", (username,))
+# FIXED: URL validation with allowlist
+@app.route('/preview')
+def preview():
+    url = request.args.get('url')
+    parsed = urlparse(url)
+    if parsed.scheme not in ('http', 'https'):
+        abort(400)
+    if not is_allowed_host(parsed.hostname):
+        abort(403)
+    # Also: resolve DNS and check against internal ranges before fetching
+    ip = socket.getaddrinfo(parsed.hostname, None)[0][4][0]
+    if ipaddress.ip_address(ip).is_private:
+        abort(403)
+    response = requests.get(url, allow_redirects=False)
+    return response.text
 ```
 
-### A04:2021 - Insecure Design
+### A02:2025 - Security Misconfiguration
 
-A new category in 2021. Focuses on risks related to design and architectural flaws. Cannot be fixed by perfect implementation -- the design itself is flawed.
-
-**Vulnerability Patterns**:
-- **Missing rate limiting**: No throttling on login, registration, password reset, or OTP verification allows brute force attacks
-- **Unlimited resource consumption**: File upload without size limits, API endpoints returning unbounded result sets, recursive operations without depth limits
-- **Missing fraud controls**: No velocity checks on financial transactions, no anomaly detection on account changes
-- **Insecure password recovery**: Security questions with guessable answers, password reset links that don't expire, reset tokens sent to unverified email
-- **Trust boundary confusion**: Client-side validation relied upon without server-side enforcement. Mobile app business logic enforced only in the client.
-
-### A05:2021 - Security Misconfiguration
-
-The most commonly seen issue. Often a result of insecure default configurations, incomplete configurations, or ad hoc configurations.
+Moved up from #5 in 2021 to #2. Often a result of insecure default configurations, incomplete configurations, or ad hoc configurations.
 
 **Vulnerability Patterns**:
 - **Debug mode in production**: `DEBUG=True` in Django, `FLASK_DEBUG=1`, Spring Boot Actuator endpoints exposed, Node.js `--inspect` flag
@@ -117,19 +116,96 @@ ALLOWED_HOSTS = ['myapp.example.com']
 SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
 ```
 
-### A06:2021 - Vulnerable and Outdated Components
+### A03:2025 - Software Supply Chain Failures
 
-Using components with known vulnerabilities. The challenge is knowing what you use and whether it's vulnerable.
+Expands the 2021 category Vulnerable and Outdated Components to compromises anywhere in the ecosystem of software dependencies, build systems, and distribution infrastructure. The challenge is knowing what you use, where it comes from, and whether it is vulnerable.
 
 **Vulnerability Patterns**:
 - **Outdated dependencies**: Not updating packages with known CVEs. Using `lodash` < 4.17.21 (prototype pollution), `log4j` < 2.17.1 (RCE), `jackson-databind` with polymorphic deserialization
 - **Unmaintained packages**: Dependencies with no updates for 2+ years, archived repositories, single-maintainer projects
 - **Transitive dependencies**: Vulnerable packages pulled in as dependencies of dependencies. Not visible in top-level manifest but present in lock files.
 - **Missing lock files**: `package-lock.json`, `yarn.lock`, `Pipfile.lock`, `Gemfile.lock` not committed, allowing version drift
+- **Floating versions**: `*`, `latest` or wide ranges in a manifest, and builds that resolve versions at install time (`npm install`, `pip install` without pins) instead of installing what the lock file records
+- **Untrusted sources**: Dependencies fetched from a URL, a git branch or a registry over plain HTTP; a registry or index override in `.npmrc` or `pip.conf` that points away from the official source
+- **Install-time code execution**: Package lifecycle scripts (`preinstall`, `postinstall`) run during the build with access to tokens and secrets in the environment
+- **Unused and unneeded components**: Dependencies, features and files that nothing imports still ship and still widen the attack surface
+- **No inventory**: No Software Bill of Materials (SBOM) and no automated scan of the dependency tree in the build, so a new advisory for a component in use goes unnoticed
+- **Weak pipeline**: A CI/CD pipeline with broader access than the systems it deploys: secrets shared across environments, secrets committed to the repository, unprotected branches, one person able to push code to production without a second reviewer
 
-### A07:2021 - Identification and Authentication Failures
+**Detection in Code**:
+```bash
+# VULNERABLE: resolves version ranges at build time and runs package lifecycle scripts
+npm install
 
-Previously "Broken Authentication." Covers failures in confirming user identity, authentication, and session management.
+# FIXED: installs exactly what the committed lock file records, without lifecycle scripts
+npm ci --ignore-scripts
+```
+
+**Fix Guidance**:
+- Pin exact versions, commit the lock file, and make the build fail when the manifest and the lock file disagree
+- Take components only from official sources over secure links, and prefer signed packages
+- Generate an SBOM for each build and scan it against CVE, NVD and OSV data (OWASP Dependency-Track, OWASP Dependency-Check, retire.js)
+- Remove unused dependencies; replace components that no longer receive security patches
+- Harden the repository and the pipeline: protected branches, MFA, environment-scoped secrets, signed builds, promote one built artifact through the environments instead of rebuilding
+- Roll updates out in stages so a compromised upstream release does not reach every system at once
+
+### A04:2025 - Cryptographic Failures
+
+Fell from #2 to #4. Focuses on failures related to cryptography that lead to exposure of sensitive data.
+
+**Vulnerability Patterns**:
+- **Cleartext transmission**: HTTP for login pages, API tokens in URL parameters, sensitive data in unencrypted WebSocket connections
+- **Weak hashing**: MD5 or SHA-1 for passwords. Using hashing without salt. Using fast hashes instead of bcrypt/scrypt/argon2id.
+- **Hardcoded secrets**: API keys, database passwords, JWT signing keys committed to source code or configuration files
+- **Weak random number generation**: Using `Math.random()`, `random.random()`, or `rand()` for security-sensitive values (tokens, nonces, keys)
+- **Insufficient key length**: RSA < 2048 bits, AES < 128 bits, ECDSA < 256 bits
+- **ECB mode**: Using AES-ECB which preserves plaintext patterns
+- **Missing certificate validation**: `verify=False` in HTTP clients, `NODE_TLS_REJECT_UNAUTHORIZED=0`, `rejectUnauthorized: false`
+
+**Detection in Code**:
+```javascript
+// VULNERABLE: Weak password hashing
+const hash = crypto.createHash('md5').update(password).digest('hex');
+
+// FIXED: Use bcrypt with appropriate cost factor
+const hash = await bcrypt.hash(password, 12);
+```
+
+### A05:2025 - Injection
+
+Fell from #3 to #5. Injection flaws occur when untrusted data is sent to an interpreter as part of a command or query.
+
+**Vulnerability Patterns**:
+- **SQL Injection**: String concatenation in SQL queries. Format strings with user input. Stored procedures called with unparameterized input.
+- **NoSQL Injection**: MongoDB `$where`, `$gt`, `$ne` operators from parsed JSON input. `{"username": {"$ne": ""}, "password": {"$ne": ""}}` bypasses authentication.
+- **OS Command Injection**: `os.system('ping ' + user_input)`, `exec('nslookup ' + domain)`, backtick interpolation with user data.
+- **SSTI (Server-Side Template Injection)**: User input rendered as template code. Jinja2: `{{7*7}}` produces `49`. Freemarker: `<#assign ex="freemarker.template.utility.Execute"?new()>${ex("id")}`.
+- **LDAP Injection**: `(&(uid=` + username + `)(password=` + password + `))` allows `*)(uid=*))(|(uid=*` to bypass authentication.
+- **XPath Injection**: Similar to SQL injection but against XML data stores.
+
+**Detection in Code**:
+```python
+# VULNERABLE: SQL injection via string formatting
+cursor.execute(f"SELECT * FROM users WHERE username = '{username}'")
+
+# FIXED: Parameterized query
+cursor.execute("SELECT * FROM users WHERE username = %s", (username,))
+```
+
+### A06:2025 - Insecure Design
+
+Introduced in 2021, now #6 (from #4). Focuses on risks related to design and architectural flaws. Cannot be fixed by perfect implementation -- the design itself is flawed.
+
+**Vulnerability Patterns**:
+- **Missing rate limiting**: No throttling on login, registration, password reset, or OTP verification allows brute force attacks
+- **Unlimited resource consumption**: File upload without size limits, API endpoints returning unbounded result sets, recursive operations without depth limits
+- **Missing fraud controls**: No velocity checks on financial transactions, no anomaly detection on account changes
+- **Insecure password recovery**: Security questions with guessable answers, password reset links that don't expire, reset tokens sent to unverified email
+- **Trust boundary confusion**: Client-side validation relied upon without server-side enforcement. Mobile app business logic enforced only in the client.
+
+### A07:2025 - Authentication Failures
+
+Holds #7. The 2021 name was "Identification and Authentication Failures." Covers failures in confirming user identity, authentication, and session management.
 
 **Vulnerability Patterns**:
 - **Credential stuffing susceptibility**: No rate limiting, no account lockout, no CAPTCHA, no breach password checking
@@ -160,9 +236,9 @@ app.post('/login', (req, res) => {
 });
 ```
 
-### A08:2021 - Software and Data Integrity Failures
+### A08:2025 - Software or Data Integrity Failures
 
-New category focusing on assumptions about software updates, critical data, and CI/CD pipelines without verifying integrity.
+Holds #8. The 2021 name was "Software and Data Integrity Failures." Focuses on assumptions about software updates, critical data, and CI/CD pipelines without verifying integrity. A03:2025 covers the wider dependency and build ecosystem; this category covers the trust boundaries and integrity checks of the application's own code and data.
 
 **Vulnerability Patterns**:
 - **Insecure deserialization**: `pickle.loads(user_data)` in Python, `unserialize()` in PHP, Java `ObjectInputStream` from untrusted sources, YAML `load()` vs `safe_load()`
@@ -170,9 +246,9 @@ New category focusing on assumptions about software updates, critical data, and 
 - **CI/CD pipeline poisoning**: Pull request workflows that execute untrusted code, secrets exposed in build logs, compromised build dependencies
 - **Missing Subresource Integrity (SRI)**: Loading JavaScript from CDNs without `integrity` attributes
 
-### A09:2021 - Security Logging and Monitoring Failures
+### A09:2025 - Security Logging and Alerting Failures
 
-Insufficient logging, detection, monitoring, and active response. Without logging, breaches cannot be detected.
+Holds #9. The 2021 name was "Security Logging and Monitoring Failures"; the new name stresses alerting, because logging with no alerting does little to identify an incident. Covers insufficient logging, detection, monitoring, alerting, and active response. Without logging, breaches cannot be detected.
 
 **Vulnerability Patterns**:
 - **Missing audit events**: No logging of login attempts (success/failure), access control decisions, input validation failures, application errors
@@ -181,42 +257,54 @@ Insufficient logging, detection, monitoring, and active response. Without loggin
 - **No alerting**: Logs exist but nobody monitors them. No automated alerts for suspicious patterns.
 - **Insufficient retention**: Logs deleted before forensic investigation can use them
 
-### A10:2021 - Server-Side Request Forgery (SSRF)
+### A10:2025 - Mishandling of Exceptional Conditions
 
-New category. Occurs when a web application fetches a remote resource without validating the user-supplied URL.
+New in 2025. Covers improper error handling, logical errors, failing open, and other failures that stem from abnormal conditions: the application does not prevent an unusual situation, does not detect it, or responds to it poorly.
 
 **Vulnerability Patterns**:
-- **Direct SSRF**: `GET /api/fetch?url=http://169.254.169.254/latest/meta-data/` -- accessing cloud metadata endpoints through the application
-- **Blind SSRF**: Application makes the request but doesn't return the response. Detected via out-of-band techniques (DNS lookups, time delays)
-- **SSRF via URL parsers**: Exploiting parser inconsistencies (`http://evil.com#@expected.com`, `http://127.0.0.1:80\@expected.com`, URL with Unicode characters)
-- **DNS rebinding**: URL validation passes against a legitimate domain, but DNS re-resolves to an internal IP between validation and request
-- **Protocol smuggling**: Using non-HTTP protocols via SSRF (`gopher://`, `file://`, `dict://`) to interact with internal services
+- **Failing open**: An error in an authorization, authentication or validation step lets the request continue. `except Exception: return True`, a `catch` block that falls through to the protected action, a default branch that grants access.
+- **Swallowed errors**: Empty `catch` or `except: pass` blocks, errors detected and then ignored, so the program continues in an unknown state
+- **Generic catch at the top only**: One broad `catch (Exception e)` far from where the error happens, instead of handling at the call that fails plus a global handler as the last net
+- **Unchecked return values**: Ignoring the result of a call that signals failure by return value or status code (a write, a permission drop, a signature check, an HTTP call to another service)
+- **Missing or extra parameters**: Handlers that assume a parameter exists and dereference `null`/`None`, or that accept duplicate and unexpected parameters without rejecting the request
+- **Partial transactions**: A multi-step operation (debit, credit, record) that stops halfway on an error and does not roll back every step
+- **Resources not released on error**: File handles, locks, connections or temporary files left open on the exception path, so repeated errors exhaust the resource
+- **Errors that leak internals**: Stack traces, SQL errors, internal paths or debug output returned to the user; each forced error tells the attacker more about the system
+- **Missing default case**: A `switch` or `if/elif` chain over roles, states or message types with no default branch that rejects the unknown value
 
 **Detection in Code**:
 ```python
-# VULNERABLE: Unvalidated URL fetch
-@app.route('/preview')
-def preview():
-    url = request.args.get('url')
-    response = requests.get(url)
-    return response.text
+# VULNERABLE: an error in the permission check grants access, and the transfer can stop halfway
+def transfer(user, src, dst, amount):
+    try:
+        allowed = permissions.can_debit(user, src)
+    except Exception:
+        allowed = True  # fails open
+    if allowed:
+        src.debit(amount)
+        dst.credit(amount)  # an error here leaves the debit in place
 
-# FIXED: URL validation with allowlist
-@app.route('/preview')
-def preview():
-    url = request.args.get('url')
-    parsed = urlparse(url)
-    if parsed.scheme not in ('http', 'https'):
-        abort(400)
-    if not is_allowed_host(parsed.hostname):
+# FIXED: deny on error, and roll back the whole transaction on any failure
+def transfer(user, src, dst, amount):
+    try:
+        allowed = permissions.can_debit(user, src)
+    except PermissionServiceError:
+        logger.exception("permission check failed for account %s", src.id)
+        allowed = False  # fails closed
+    if not allowed:
         abort(403)
-    # Also: resolve DNS and check against internal ranges before fetching
-    ip = socket.getaddrinfo(parsed.hostname, None)[0][4][0]
-    if ipaddress.ip_address(ip).is_private:
-        abort(403)
-    response = requests.get(url, allow_redirects=False)
-    return response.text
+    with db.transaction():  # commits only if every step succeeds
+        src.debit(amount)
+        dst.credit(amount)
 ```
+
+**Fix Guidance**:
+- Handle each error where it occurs, and keep one global exception handler for anything that was missed
+- Fail closed: on an error, deny the action and roll back every part of a transaction instead of trying to resume it halfway
+- Return a generic error to the user; write the detail to the log and raise an alert when the pattern warrants it (see A09:2025)
+- Release resources on every path (`finally`, `with`, try-with-resources, `defer`)
+- Validate input strictly, and put rate limits, quotas and size limits on every operation so that abnormal conditions are rarer
+- Handle exceptional conditions the same way across the application, in one place, so the control can be reviewed
 
 ## Patterns
 
@@ -252,7 +340,7 @@ def preview():
 
 ## References
 
-- [OWASP Top 10 2021](https://owasp.org/Top10/)
+- [OWASP Top 10:2025](https://owasp.org/Top10/2025/)
 - [OWASP Testing Guide v4.2](https://owasp.org/www-project-web-security-testing-guide/)
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
 - [CWE/SANS Top 25 Most Dangerous Software Weaknesses](https://cwe.mitre.org/top25/)

@@ -1,7 +1,7 @@
 {
   "name": "web-application-security",
   "version": "1.0.0",
-  "description": "Web application security: OWASP Top 10 (2021) source code audits and cross-site scripting analysis with context-correct fixes for common web frameworks.",
+  "description": "Web application security: OWASP Top 10:2025 source code audits and cross-site scripting analysis with context-correct fixes for common web frameworks.",
   "author": {
     "name": "Diego Bodart",
     "url": "https://github.com/HermeticOrmus"

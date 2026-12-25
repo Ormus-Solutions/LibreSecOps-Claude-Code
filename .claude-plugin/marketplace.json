@@ -192,7 +192,7 @@
     {
       "name": "web-application-security",
       "source": "./plugins/web-application-security",
-      "description": "Web application security: OWASP Top 10 (2021) source code audits and cross-site scripting analysis with context-correct fixes for common web frameworks.",
+      "description": "Web application security: OWASP Top 10:2025 source code audits and cross-site scripting analysis with context-correct fixes for common web frameworks.",
       "version": "1.0.0"
     },
     {
